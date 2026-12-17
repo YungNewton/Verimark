@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101c33" />
+  <meta name="description" content="VeriMark — examination attendance, identity and oversight in one secure workspace." />
+  <title>VeriMark — Examination Attendance</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-art">
+      <div class="login-art-top"><div class="brand-icon brand-icon-light">◈</div><span>VERIMARK <small>FOR EDUCATION</small></span></div>
+      <div class="login-art-body"><div class="login-decoration"><div class="glow-ring ring-one"></div><div class="glow-ring ring-two"></div><div class="glow-ring ring-three"></div><div class="login-finger">⌁</div><div class="finger-scanner" id="login-fingerprint"></div></div>
+      <div class="login-art-copy"><span class="eyebrow inverse">A SMARTER WAY TO SHOW UP</span><h1>Every presence.<br/><em>Verified.</em></h1><p>A secure, streamlined space for examination attendance, student records and academic confidence.</p></div></div>
+      <div class="login-art-bottom"><span>EXAMINATION MANAGEMENT SYSTEM</span><span>© 2026 VERIMARK</span></div>
+    </div>
+    <main class="login-panel">
+      <div class="login-panel-inner">
+        <div class="mobile-brand"><span class="brand-icon">◈</span><strong>VeriMark</strong></div>
+        <div class="login-icon" id="login-lock"></div>
+        <div class="section-eyebrow">WELCOME BACK</div>
+        <h2>Sign in to your workspace</h2>
+        <p class="login-subtitle">Access your examination management dashboard with your authorised staff account.</p>
+        <form id="login-form">
+          <label class="field-label" for="login-email">Work email</label>
+          <div class="input-with-icon"><span id="icon-email"></span><input type="email" id="login-email" placeholder="you@university.edu" required autocomplete="username" /></div>
+          <label class="field-label" for="login-password">Password</label>
+          <div class="input-with-icon"><span id="icon-password"></span><input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" /><button type="button" class="password-toggle" id="password-toggle" aria-label="Show or hide password"></button></div>
+          <p id="login-error" class="login-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary login-submit" id="login-submit">Sign in to dashboard <span id="login-arrow"></span></button>
+        </form>
+        <div id="login-demo" class="demo-credentials hidden"><span id="login-info-icon"></span><div><strong>Demo workspace</strong><p>Admin: <code>admin@verimark.edu</code><br/>Password: <code>DemoPass!2026</code></p><span>Sample records and verification results are simulated.</span></div></div>
+        <div class="login-foot"><span id="login-shield"></span> Protected access · Role-based permissions</div>
+      </div>
+    </main>
+  </div>
+  <div id="workspace" class="workspace hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-icon">◈</div><div class="brand-name">VeriMark<span>EXAMINATION SYSTEM</span></div><button class="mobile-menu-close" id="close-menu" aria-label="Close menu">×</button></div>
+      <div class="sidebar-section-label">WORKSPACE</div>
+      <nav id="navigation" class="navigation" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-stars" id="side-stars"></span><strong>Security comes first.</strong><p>Every attendance decision creates a traceable record.</p><button data-nav="security" class="sidebar-help-link">Explore security <span>↗</span></button></div><div class="sidebar-profile" id="sidebar-profile"></div></div>
+    </aside>
+    <div class="mobile-backdrop hidden" id="mobile-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar"><div class="topbar-left"><button class="icon-btn mobile-menu" id="open-menu" aria-label="Open navigation"><span id="menu-icon"></span></button><div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-active">Overview</strong></div></div><div class="topbar-right"><div class="topbar-date" id="topbar-date"></div><span class="topbar-divider"></span><span class="topbar-mode" id="topbar-mode">DEMO MODE</span><button class="avatar top-avatar" id="top-avatar" title="Your profile" data-nav="settings">AW</button></div></header>
+      <main class="page-content" id="page-content" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="modal-root"></div><div id="toast-root" class="toast-root" aria-live="polite"></div>
+</body>
+</html>

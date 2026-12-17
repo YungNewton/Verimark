@@ -1,0 +1,16 @@
+# LOCAL DEMONSTRATION ONLY — known test passwords and simulated biometrics.
+# Do not expose this service publicly or use with actual student records.
+services:
+  verimark:
+    build: .
+    container_name: verimark_demo
+    environment:
+      APP_DB_PATH: /app/data/verimark-demo.sqlite3
+      APP_DEMO_MODE: '1'
+      COOKIE_SECURE: '0'
+    command: sh -c 'python -m app.seed_demo --allow-demo && uvicorn app.main:app --host 0.0.0.0 --port 8000'
+    ports:
+      - '127.0.0.1:8000:8000'
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
